@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "value_stream_id": "vs-example",
+  "name": "Example Stream",
+  "description": "Example taxonomy row.",
+  "business_goal": "Illustrate schema.",
+  "includes": ["concept a"],
+  "excludes": ["concept z"],
+  "keywords": ["alpha"],
+  "synonyms": ["a"],
+  "exemplar_requirement_phrases": ["do the thing"],
+  "exemplar_ticket_patterns": ["EX-*"]
+}

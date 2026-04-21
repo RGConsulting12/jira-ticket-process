@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "association_id": "assoc-fixture",
+  "ticket_id": "DEMO-101",
+  "explicit_value_streams": ["vs-platform"],
+  "inferred_value_streams": ["vs-platform", "vs-data"],
+  "primary_value_stream": "vs-platform",
+  "candidate_value_streams": [
+    {
+      "schema_version": "1.0.0",
+      "value_stream_id": "vs-platform",
+      "score": 0.95,
+      "rule_score": 1.0,
+      "semantic_score": null,
+      "rank": 1
+    },
+    {
+      "schema_version": "1.0.0",
+      "value_stream_id": "vs-data",
+      "score": 0.2,
+      "rule_score": 0.2,
+      "semantic_score": null,
+      "rank": 2
+    }
+  ],
+  "confidence": 0.92,
+  "needs_review": false,
+  "rationale": "Explicit metadata maps to vs-platform. Explicit stream matches top inferred candidate.",
+  "association_source": "blended",
+  "association_version": "1",
+  "matched_explicit": {
+    "label_exact": ["stream-platform"]
+  },
+  "inferred_matched_features": {
+    "keyword_hits": ["pipeline"]
+  },
+  "extras": {}
+}

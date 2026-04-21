@@ -1,0 +1,35 @@
+{
+  "requirements": [
+    {
+      "schema_version": "1.0.0",
+      "requirement_id": "req-clear-platform",
+      "title": "INGEST-42 Improve CI reliability",
+      "text": "We must harden the deployment pipeline and kubernetes rollouts for ingest services.",
+      "source_document": "PRD-2026-platform.md",
+      "section": "4.2",
+      "subsection": "CI",
+      "keywords": ["pipeline", "kubernetes"]
+    },
+    {
+      "schema_version": "1.0.0",
+      "requirement_id": "req-ambiguous",
+      "title": "Unified analytics and platform metrics",
+      "text": "Expose data lake metrics through the platform observability stack and analytics portal.",
+      "keywords": ["analytics", "platform", "data lake"]
+    },
+    {
+      "schema_version": "1.0.0",
+      "requirement_id": "req-data-only",
+      "title": "Lake replication",
+      "text": "Replicate operational data into the lake nightly with ETL validation.",
+      "keywords": ["etl", "data lake"]
+    },
+    {
+      "schema_version": "1.0.0",
+      "requirement_id": "req-exclude",
+      "title": "Campaign tooling",
+      "text": "Launch a marketing campaign microsite with kubernetes-themed branding.",
+      "keywords": ["kubernetes", "marketing campaign"]
+    }
+  ]
+}

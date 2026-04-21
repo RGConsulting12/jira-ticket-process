@@ -1,0 +1,66 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Build / local outputs (often contain Jira exports, PII, or internal paths)
+artifacts/
+exports/
+scratch/
+tmp/
+local/
+# Do not add a bare `state/` rule — it would ignore `src/jira_pipeline/state/`.
+# Put detect/ingest state under `artifacts/...` or a custom dir you list here, e.g.:
+# my-private-state/
+
+# Secrets & credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*_rsa
+*_ed25519
+*.p12
+*.pfx
+credentials.json
+*credentials*.json
+service-account*.json
+**/secrets/
+.secrets/
+
+# Databases / dumps
+*.sqlite
+*.sqlite3
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors (may contain machine-specific or token-like settings)
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Cursor / local AI workspace (can include private prompts or paths)
+.cursor/
+
+# Logs
+*.log

@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "IssueLinkRef": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "description": "outward | inward as reported by Jira",
+          "title": "Direction",
+          "type": "string"
+        },
+        "link_type": {
+          "title": "Link Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target_key": {
+          "title": "Target Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_type",
+        "direction",
+        "target_key"
+      ],
+      "title": "IssueLinkRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "epic_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Epic link custom field normalized to issue key when present.",
+      "title": "Epic Key"
+    },
+    "issue_links": {
+      "items": {
+        "$ref": "#/$defs/IssueLinkRef"
+      },
+      "title": "Issue Links",
+      "type": "array"
+    },
+    "parent_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Key"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subtask_keys": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Subtask Keys",
+      "type": "array"
+    },
+    "value_stream_association_ids": {
+      "description": "Optional associations from metadata rules (Phase 5+); included in relationship hash.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Value Stream Association Ids",
+      "type": "array"
+    }
+  },
+  "title": "jira_relationships",
+  "type": "object"
+}

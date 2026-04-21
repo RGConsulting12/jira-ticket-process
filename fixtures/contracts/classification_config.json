@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "min_confidence_for_primary": 0.45,
+  "min_margin_primary_vs_runner_up": 0.08,
+  "ambiguous_band": 0.04,
+  "semantic_weight": 0.25,
+  "keyword_hit_weight": 1.0,
+  "synonym_hit_weight": 0.9,
+  "include_hit_weight": 0.7,
+  "exemplar_phrase_weight": 1.2,
+  "exemplar_pattern_weight": 0.8,
+  "name_description_weight": 0.35,
+  "exclude_penalty_factor": 0.15,
+  "max_secondary_streams": 3,
+  "secondary_min_score_ratio": 0.82
+}

@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "anti_keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Anti Keywords",
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "mission": {
+      "default": "",
+      "title": "Mission",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "owners": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Owners",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_system_refs": {
+      "description": "Optional URIs or IDs in EA tools.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Source System Refs",
+      "type": "array"
+    },
+    "value_stream_id": {
+      "title": "Value Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value_stream_id",
+    "name"
+  ],
+  "title": "value_stream",
+  "type": "object"
+}

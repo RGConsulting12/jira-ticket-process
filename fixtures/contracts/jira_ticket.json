@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "ticket_key": "DEMO-101",
+  "jira_id": "10001",
+  "project_key": "DEMO",
+  "issue_type": "Story",
+  "status": "In Progress",
+  "summary": "Example story",
+  "description_text": "Body text for hashing.",
+  "acceptance_criteria_text": "",
+  "comments_digest": "",
+  "metadata": {
+    "schema_version": "1.0.0",
+    "priority": "High",
+    "resolution": null,
+    "labels": ["example"],
+    "components": ["Core"],
+    "fix_versions": ["1.0"],
+    "status_category": "In Progress",
+    "reporter_display_name": "Alice",
+    "assignee_display_name": "Bob",
+    "created": "2026-04-01T10:00:00+00:00",
+    "updated": "2026-04-02T10:00:00+00:00",
+    "due_date": null,
+    "custom_fields": {}
+  },
+  "relationships": {
+    "schema_version": "1.0.0",
+    "parent_key": null,
+    "subtask_keys": [],
+    "issue_links": [],
+    "epic_key": "DEMO-50",
+    "value_stream_association_ids": []
+  },
+  "semantic_content_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "metadata_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "relationship_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "raw_source": {
+    "key": "DEMO-101",
+    "id": "10001",
+    "fields": { "summary": "Example story" }
+  },
+  "normalized_at": "2026-04-21T12:00:00+00:00",
+  "ingest_run_id": "fixture-run"
+}

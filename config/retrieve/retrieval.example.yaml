@@ -1,0 +1,13 @@
+# Optional RetrievalConfig for `jira-pipeline retrieve run --retrieval-config ...`
+schema_version: "1.0.0"
+include_secondary_streams: true
+max_secondary_streams_for_scope: 5
+top_k_candidates: 25
+semantic_weight: 0.0
+weight_keyword_jaccard: 0.35
+weight_taxonomy_alignment: 0.35
+weight_association: 0.30
+absent_ticket_score_factor: 0.72
+unknown_state_score_factor: 0.96
+stale_snapshot_factor: 0.92
+absent_freshness_status_factor: 0.78

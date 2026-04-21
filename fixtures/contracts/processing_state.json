@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "normalization_version": "3",
+  "updated_at": "2026-04-21T12:00:00+00:00",
+  "last_successful_snapshot_id": "snap-2026-W16",
+  "last_ingest_run_id": "run-abc123",
+  "embedding_model_id": null,
+  "index_revision": 3,
+  "pending_change_ids": ["chg-0002"],
+  "run_history": [
+    {
+      "schema_version": "1.0.0",
+      "run_id": "run-abc123",
+      "started_at": "2026-04-21T11:55:00+00:00",
+      "finished_at": "2026-04-21T11:59:00+00:00",
+      "command": "ingest run",
+      "status": "success",
+      "snapshot_id": "snap-2026-W16",
+      "message": null,
+      "artifact_paths": ["artifacts/run-abc123/manifest.json"]
+    }
+  ],
+  "extras": {}
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "decision_id": "map-001",
+  "subject_type": "ticket",
+  "subject_id": "DEMO-101",
+  "primary_value_stream_id": "vs-platform",
+  "secondary_value_stream_ids": ["vs-data"],
+  "confidence": 0.82,
+  "rationale": "Keyword match on 'pipeline' and component Ingest.",
+  "method": "keyword_rule",
+  "review_required": false,
+  "provenance": [
+    {
+      "schema_version": "1.0.0",
+      "actor": "system",
+      "step": "classify_v1",
+      "detail": "ruleset v1",
+      "at": "2026-04-21T12:00:00+00:00"
+    }
+  ],
+  "extras": {}
+}

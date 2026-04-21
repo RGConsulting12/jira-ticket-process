@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "req-001",
+  "title": "Export normalization",
+  "text": "All weekly exports must normalize to JiraTicket v1.",
+  "source_document": "SPEC-001.md",
+  "section": "3",
+  "subsection": "3.1",
+  "context_window": "Surrounding paragraph omitted in fixture.",
+  "keywords": ["export", "normalize"],
+  "source_refs": [
+    {
+      "schema_version": "1.0.0",
+      "ticket_key": "DEMO-101",
+      "external_uri": null,
+      "note": "Derived from summary"
+    }
+  ],
+  "provisional_value_stream_ids": ["vs-platform"]
+}

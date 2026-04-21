@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "value_stream_id": "vs-platform",
+  "name": "Platform Engineering",
+  "mission": "Shared services and developer experience",
+  "keywords": ["pipeline", "ingest", "ci"],
+  "anti_keywords": ["marketing"],
+  "owners": ["team-platform@example.com"],
+  "source_system_refs": ["ea://value-streams/platform"]
+}

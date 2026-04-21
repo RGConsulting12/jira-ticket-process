@@ -1,0 +1,19 @@
+# Example explicit ticket → value_stream_id rules (optional for `jira-pipeline associate run`).
+# Keys in label_exact / component_exact / project_key_exact are normalized to lowercase.
+schema_version: "1.0.0"
+label_exact:
+  stream-platform: vs-platform
+  stream-data: vs-data
+component_exact:
+  analytics: vs-data
+project_key_exact:
+  plat: vs-platform
+label_contains:
+  - schema_version: "1.0.0"
+    substring: "cx-"
+    value_stream_id: vs-experience
+custom_field_contains:
+  - schema_version: "1.0.0"
+    field_id: "customfield_10099"
+    substring: "valuestream"
+    value_stream_id: vs-platform

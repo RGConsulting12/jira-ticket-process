@@ -1,0 +1,8 @@
+# Example stricter thresholds (tune per organization).
+schema_version: "1.0.0"
+min_confidence_for_primary: 0.55
+min_margin_primary_vs_runner_up: 0.12
+ambiguous_band: 0.03
+semantic_weight: 0.0
+max_secondary_streams: 2
+secondary_min_score_ratio: 0.88

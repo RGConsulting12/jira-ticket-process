@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "jira_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jira Id"
+    },
+    "metadata_fingerprint": {
+      "title": "Metadata Fingerprint",
+      "type": "string"
+    },
+    "relationship_fingerprint": {
+      "title": "Relationship Fingerprint",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_content_fingerprint": {
+      "title": "Semantic Content Fingerprint",
+      "type": "string"
+    },
+    "ticket_key": {
+      "title": "Ticket Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_key",
+    "semantic_content_fingerprint",
+    "metadata_fingerprint",
+    "relationship_fingerprint"
+  ],
+  "title": "ticket_index_entry",
+  "type": "object"
+}

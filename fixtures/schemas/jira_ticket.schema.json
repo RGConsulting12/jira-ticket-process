@@ -1,0 +1,339 @@
+{
+  "$defs": {
+    "IssueLinkRef": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "description": "outward | inward as reported by Jira",
+          "title": "Direction",
+          "type": "string"
+        },
+        "link_type": {
+          "title": "Link Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target_key": {
+          "title": "Target Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_type",
+        "direction",
+        "target_key"
+      ],
+      "title": "IssueLinkRef",
+      "type": "object"
+    },
+    "JiraRelationships": {
+      "additionalProperties": false,
+      "properties": {
+        "epic_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Epic link custom field normalized to issue key when present.",
+          "title": "Epic Key"
+        },
+        "issue_links": {
+          "items": {
+            "$ref": "#/$defs/IssueLinkRef"
+          },
+          "title": "Issue Links",
+          "type": "array"
+        },
+        "parent_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Key"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subtask_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subtask Keys",
+          "type": "array"
+        },
+        "value_stream_association_ids": {
+          "description": "Optional associations from metadata rules (Phase 5+); included in relationship hash.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Value Stream Association Ids",
+          "type": "array"
+        }
+      },
+      "title": "JiraRelationships",
+      "type": "object"
+    },
+    "JiraTicketMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "assignee_display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assignee Display Name"
+        },
+        "components": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "created": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created"
+        },
+        "custom_fields": {
+          "additionalProperties": true,
+          "description": "Additional normalized fields from Jira `fields` (non-relationship); e.g. customfield_10001.",
+          "title": "Custom Fields",
+          "type": "object"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due Date"
+        },
+        "fix_versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fix Versions",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priority"
+        },
+        "reporter_display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reporter Display Name"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Category"
+        },
+        "updated": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated"
+        }
+      },
+      "title": "JiraTicketMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "acceptance_criteria_text": {
+      "default": "",
+      "description": "Plain text from acceptance criteria custom fields / ADF.",
+      "title": "Acceptance Criteria Text",
+      "type": "string"
+    },
+    "comments_digest": {
+      "default": "",
+      "description": "Concatenated recent comment bodies when export includes comment.",
+      "title": "Comments Digest",
+      "type": "string"
+    },
+    "description_text": {
+      "default": "",
+      "description": "Plain text or best-effort extraction from ADF/description.",
+      "title": "Description Text",
+      "type": "string"
+    },
+    "ingest_run_id": {
+      "title": "Ingest Run Id",
+      "type": "string"
+    },
+    "issue_type": {
+      "title": "Issue Type",
+      "type": "string"
+    },
+    "jira_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jira Id"
+    },
+    "metadata": {
+      "$ref": "#/$defs/JiraTicketMetadata"
+    },
+    "metadata_fingerprint": {
+      "title": "Metadata Fingerprint",
+      "type": "string"
+    },
+    "normalized_at": {
+      "format": "date-time",
+      "title": "Normalized At",
+      "type": "string"
+    },
+    "project_key": {
+      "title": "Project Key",
+      "type": "string"
+    },
+    "raw_source": {
+      "additionalProperties": true,
+      "description": "Full issue object as returned in the export (lineage).",
+      "title": "Raw Source",
+      "type": "object"
+    },
+    "relationship_fingerprint": {
+      "title": "Relationship Fingerprint",
+      "type": "string"
+    },
+    "relationships": {
+      "$ref": "#/$defs/JiraRelationships"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_content_fingerprint": {
+      "title": "Semantic Content Fingerprint",
+      "type": "string"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "ticket_key": {
+      "title": "Ticket Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_key",
+    "project_key",
+    "issue_type",
+    "status",
+    "summary",
+    "metadata",
+    "relationships",
+    "semantic_content_fingerprint",
+    "metadata_fingerprint",
+    "relationship_fingerprint",
+    "raw_source",
+    "normalized_at",
+    "ingest_run_id"
+  ],
+  "title": "jira_ticket",
+  "type": "object"
+}

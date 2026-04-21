@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "packet_id": "ev-001",
+  "requirement_id": "req-001",
+  "value_stream_scope": ["vs-platform"],
+  "candidate_tickets": [
+    {
+      "schema_version": "1.0.0",
+      "ticket_key": "DEMO-101",
+      "score": 0.91,
+      "excerpt": "Normalize Jira exports…",
+      "match_reasons": ["shared_keywords", "same_epic"]
+    }
+  ],
+  "ranked_candidates": [],
+  "candidate_count": 0,
+  "requirement_summary": {
+    "schema_version": "1.0.0",
+    "requirement_id": "req-001",
+    "title": "Example requirement",
+    "text_preview": "Fixture narrative."
+  },
+  "packet_version": "1",
+  "generated_at": "2026-04-21T12:30:00+00:00",
+  "freshness_summary": {
+    "schema_version": "1.0.0",
+    "tickets_active": 0,
+    "tickets_absent_state": 0,
+    "tickets_unknown_state": 0,
+    "tickets_stale_snapshot": 0,
+    "tickets_missing_json": 0,
+    "reference_snapshot_id": "snap-2026-W16"
+  },
+  "freshness": {
+    "schema_version": "1.0.0",
+    "snapshot_ids": ["snap-2026-W16"],
+    "generated_at": "2026-04-21T12:30:00+00:00",
+    "ingest_run_ids": ["run-abc123"]
+  },
+  "lineage": {
+    "schema_version": "1.0.0",
+    "source_export_paths": ["/data/jira/export-w16.json"],
+    "content_hashes": {
+      "DEMO-101": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "markdown_render_path": "artifacts/evidence/ev-001.md",
+  "extras": {}
+}

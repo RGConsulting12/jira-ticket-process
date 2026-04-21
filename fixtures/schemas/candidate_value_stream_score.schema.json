@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "rank": {
+      "minimum": 1,
+      "title": "Rank",
+      "type": "integer"
+    },
+    "rule_score": {
+      "minimum": 0.0,
+      "title": "Rule Score",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "score": {
+      "description": "Combined normalized score (0\u20131 scale after batch norm).",
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "semantic_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Score"
+    },
+    "value_stream_id": {
+      "title": "Value Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value_stream_id",
+    "score",
+    "rule_score",
+    "rank"
+  ],
+  "title": "candidate_value_stream_score",
+  "type": "object"
+}

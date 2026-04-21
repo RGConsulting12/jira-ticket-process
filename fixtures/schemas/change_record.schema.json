@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "ChangeType": {
+      "enum": [
+        "new",
+        "removed",
+        "unchanged",
+        "semantic_changed",
+        "metadata_changed",
+        "relationship_changed",
+        "multi_changed",
+        "normalization_version_mismatch"
+      ],
+      "title": "ChangeType",
+      "type": "string"
+    },
+    "DownstreamAction": {
+      "description": "Planned work for later phases; Phase 3 records only (no execution).",
+      "enum": [
+        "full_processing",
+        "re_embed_reindex",
+        "update_report_filters",
+        "rerun_associations",
+        "last_seen_only",
+        "record_removal"
+      ],
+      "title": "DownstreamAction",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "change_id": {
+      "title": "Change Id",
+      "type": "string"
+    },
+    "change_types": {
+      "description": "Detailed flags; primary_change_type is the rolled-up category.",
+      "items": {
+        "$ref": "#/$defs/ChangeType"
+      },
+      "title": "Change Types",
+      "type": "array"
+    },
+    "detected_at": {
+      "format": "date-time",
+      "title": "Detected At",
+      "type": "string"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "metadata_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metadata After"
+    },
+    "metadata_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metadata Before"
+    },
+    "metadata_changed": {
+      "default": false,
+      "title": "Metadata Changed",
+      "type": "boolean"
+    },
+    "planned_downstream_actions": {
+      "items": {
+        "$ref": "#/$defs/DownstreamAction"
+      },
+      "title": "Planned Downstream Actions",
+      "type": "array"
+    },
+    "primary_change_type": {
+      "$ref": "#/$defs/ChangeType"
+    },
+    "recommended_actions": {
+      "description": "Human-readable echo of planned actions; deprecated in favor of planned_downstream_actions.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Recommended Actions",
+      "type": "array"
+    },
+    "relationship_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Relationship After"
+    },
+    "relationship_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Relationship Before"
+    },
+    "relationship_changed": {
+      "default": false,
+      "title": "Relationship Changed",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic After"
+    },
+    "semantic_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Before"
+    },
+    "semantic_changed": {
+      "default": false,
+      "title": "Semantic Changed",
+      "type": "boolean"
+    },
+    "snapshot_id_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None when first snapshot.",
+      "title": "Snapshot Id From"
+    },
+    "snapshot_id_to": {
+      "title": "Snapshot Id To",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "ticket_key": {
+      "title": "Ticket Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "change_id",
+    "snapshot_id_to",
+    "ticket_key",
+    "primary_change_type"
+  ],
+  "title": "change_record",
+  "type": "object"
+}

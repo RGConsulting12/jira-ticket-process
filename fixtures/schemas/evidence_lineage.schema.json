@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "content_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "e.g. ticket_key -> semantic fingerprint at generation time.",
+      "title": "Content Hashes",
+      "type": "object"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_export_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Export Paths",
+      "type": "array"
+    }
+  },
+  "title": "evidence_lineage",
+  "type": "object"
+}

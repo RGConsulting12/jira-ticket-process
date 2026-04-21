@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "change_id": "chg-0001",
+  "snapshot_id_from": "snap-2026-W15",
+  "snapshot_id_to": "snap-2026-W16",
+  "ticket_key": "DEMO-101",
+  "primary_change_type": "semantic_changed",
+  "change_types": ["semantic_changed"],
+  "semantic_changed": true,
+  "metadata_changed": false,
+  "relationship_changed": false,
+  "semantic_before": "1111111111111111111111111111111111111111111111111111111111111111",
+  "semantic_after": "2222222222222222222222222222222222222222222222222222222222222222",
+  "metadata_before": null,
+  "metadata_after": null,
+  "relationship_before": null,
+  "relationship_after": null,
+  "summary": "Description text updated",
+  "planned_downstream_actions": ["re_embed_reindex"],
+  "recommended_actions": ["re_embed_reindex"],
+  "detected_at": "2026-04-21T12:00:00+00:00",
+  "extras": {}
+}

@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "description": "Structured value stream definition for requirement classification.",
+  "properties": {
+    "business_goal": {
+      "default": "",
+      "title": "Business Goal",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "excludes": {
+      "description": "Concepts that should suppress a match when present in requirement text.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Excludes",
+      "type": "array"
+    },
+    "exemplar_requirement_phrases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exemplar Requirement Phrases",
+      "type": "array"
+    },
+    "exemplar_ticket_patterns": {
+      "description": "Patterns for ticket summaries/keys: substring match, or simple glob (* \u2192 .*).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Exemplar Ticket Patterns",
+      "type": "array"
+    },
+    "includes": {
+      "description": "Bullet concepts included in this stream (used for rule matching).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Includes",
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "synonyms": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Synonyms",
+      "type": "array"
+    },
+    "value_stream_id": {
+      "title": "Value Stream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "value_stream_id",
+    "name"
+  ],
+  "title": "value_stream_profile",
+  "type": "object"
+}

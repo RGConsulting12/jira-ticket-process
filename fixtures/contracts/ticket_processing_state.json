@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "ticket_key": "DEMO-101",
+  "jira_id": "10001",
+  "last_seen_snapshot_id": "snap-2026-W16",
+  "semantic_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "metadata_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "relationship_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "last_processed_at": "2026-04-21T12:00:00+00:00",
+  "normalization_version": "3",
+  "freshness_status": "active",
+  "last_ingest_run_id": "run-abc",
+  "extras": {}
+}

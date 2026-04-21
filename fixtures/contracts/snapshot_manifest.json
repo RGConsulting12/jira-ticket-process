@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "snap-2026-W16",
+  "captured_at": "2026-04-21T00:00:00+00:00",
+  "ingest_run_id": "run-abc123",
+  "source_files": ["/data/jira/export-w16.json"],
+  "tickets": [
+    {
+      "schema_version": "1.0.0",
+      "ticket_key": "DEMO-101",
+      "jira_id": "10001",
+      "semantic_content_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "metadata_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "relationship_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "stats": {
+    "schema_version": "1.0.0",
+    "issue_count": 1,
+    "skipped_issues": 0,
+    "errors": 0
+  },
+  "extras": {}
+}

@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "MappingMethod": {
+      "enum": [
+        "metadata_rule",
+        "keyword_rule",
+        "embedding_similarity",
+        "llm_adjudication",
+        "manual_override"
+      ],
+      "title": "MappingMethod",
+      "type": "string"
+    },
+    "MappingSubjectType": {
+      "enum": [
+        "ticket",
+        "requirement"
+      ],
+      "title": "MappingSubjectType",
+      "type": "string"
+    },
+    "ProvenanceActor": {
+      "enum": [
+        "system",
+        "analyst",
+        "import"
+      ],
+      "title": "ProvenanceActor",
+      "type": "string"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/ProvenanceActor"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "step"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "method": {
+      "$ref": "#/$defs/MappingMethod"
+    },
+    "primary_value_stream_id": {
+      "title": "Primary Value Stream Id",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/ProvenanceEntry"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "review_required": {
+      "default": false,
+      "title": "Review Required",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "secondary_value_stream_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Secondary Value Stream Ids",
+      "type": "array"
+    },
+    "subject_id": {
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "subject_type": {
+      "$ref": "#/$defs/MappingSubjectType"
+    }
+  },
+  "required": [
+    "decision_id",
+    "subject_type",
+    "subject_id",
+    "primary_value_stream_id",
+    "confidence",
+    "method"
+  ],
+  "title": "mapping_decision",
+  "type": "object"
+}

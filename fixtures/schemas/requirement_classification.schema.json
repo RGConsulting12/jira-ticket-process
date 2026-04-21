@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "CandidateValueStreamScore": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rule_score": {
+          "minimum": 0.0,
+          "title": "Rule Score",
+          "type": "number"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "description": "Combined normalized score (0\u20131 scale after batch norm).",
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "semantic_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Score"
+        },
+        "value_stream_id": {
+          "title": "Value Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_stream_id",
+        "score",
+        "rule_score",
+        "rank"
+      ],
+      "title": "CandidateValueStreamScore",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_value_streams": {
+      "items": {
+        "$ref": "#/$defs/CandidateValueStreamScore"
+      },
+      "title": "Candidate Value Streams",
+      "type": "array"
+    },
+    "classification_id": {
+      "title": "Classification Id",
+      "type": "string"
+    },
+    "classification_version": {
+      "description": "Matches jira_pipeline.classify.versioning.CLASSIFICATION_VERSION for this run.",
+      "title": "Classification Version",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "matched_features": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "e.g. keyword_hits, synonym_hits, exemplar_hits, exclude_hits",
+      "title": "Matched Features",
+      "type": "object"
+    },
+    "needs_review": {
+      "default": false,
+      "title": "Needs Review",
+      "type": "boolean"
+    },
+    "primary_value_stream": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Set only when confidence and margin pass thresholds; otherwise None to avoid misleading assignment.",
+      "title": "Primary Value Stream"
+    },
+    "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "requirement_id": {
+      "title": "Requirement Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "secondary_value_streams": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Secondary Value Streams",
+      "type": "array"
+    }
+  },
+  "required": [
+    "classification_id",
+    "requirement_id",
+    "confidence",
+    "classification_version"
+  ],
+  "title": "requirement_classification",
+  "type": "object"
+}

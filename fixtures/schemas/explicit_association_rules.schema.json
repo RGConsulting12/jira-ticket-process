@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "CustomFieldContainsRule": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "substring": {
+          "description": "Case-insensitive match on stringified field value.",
+          "title": "Substring",
+          "type": "string"
+        },
+        "value_stream_id": {
+          "title": "Value Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "substring",
+        "value_stream_id"
+      ],
+      "title": "CustomFieldContainsRule",
+      "type": "object"
+    },
+    "LabelContainsRule": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "substring": {
+          "description": "Case-insensitive substring match on label text.",
+          "title": "Substring",
+          "type": "string"
+        },
+        "value_stream_id": {
+          "title": "Value Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "substring",
+        "value_stream_id"
+      ],
+      "title": "LabelContainsRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "component_exact": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Component name \u2192 value_stream_id (keys normalized to lowercase).",
+      "title": "Component Exact",
+      "type": "object"
+    },
+    "custom_field_contains": {
+      "items": {
+        "$ref": "#/$defs/CustomFieldContainsRule"
+      },
+      "title": "Custom Field Contains",
+      "type": "array"
+    },
+    "label_contains": {
+      "items": {
+        "$ref": "#/$defs/LabelContainsRule"
+      },
+      "title": "Label Contains",
+      "type": "array"
+    },
+    "label_exact": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Label \u2192 value_stream_id (keys normalized to lowercase).",
+      "title": "Label Exact",
+      "type": "object"
+    },
+    "project_key_exact": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Project key \u2192 value_stream_id (keys normalized to lowercase).",
+      "title": "Project Key Exact",
+      "type": "object"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "explicit_association_rules",
+  "type": "object"
+}

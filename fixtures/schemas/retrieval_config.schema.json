@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "absent_freshness_status_factor": {
+      "default": 0.78,
+      "description": "Extra multiplier when TicketProcessingState.freshness_status == absent_from_export.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Absent Freshness Status Factor",
+      "type": "number"
+    },
+    "absent_ticket_score_factor": {
+      "default": 0.72,
+      "description": "Multiply score when ticket JSON is missing but association exists.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Absent Ticket Score Factor",
+      "type": "number"
+    },
+    "include_secondary_streams": {
+      "default": true,
+      "description": "Also retrieve against RequirementClassification.secondary_value_streams.",
+      "title": "Include Secondary Streams",
+      "type": "boolean"
+    },
+    "max_secondary_streams_for_scope": {
+      "default": 10,
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Max Secondary Streams For Scope",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_weight": {
+      "default": 0.0,
+      "description": "Blend weight for bag-of-words cosine between requirement and ticket corpora.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Semantic Weight",
+      "type": "number"
+    },
+    "stale_snapshot_factor": {
+      "default": 0.92,
+      "description": "Multiply score when last_seen_snapshot_id != global last_successful_snapshot_id.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Stale Snapshot Factor",
+      "type": "number"
+    },
+    "top_k_candidates": {
+      "default": 25,
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Top K Candidates",
+      "type": "integer"
+    },
+    "unknown_state_score_factor": {
+      "default": 0.96,
+      "description": "Multiply score when no TicketProcessingState exists for the ticket.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Unknown State Score Factor",
+      "type": "number"
+    },
+    "weight_association": {
+      "default": 0.3,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Weight Association",
+      "type": "number"
+    },
+    "weight_keyword_jaccard": {
+      "default": 0.35,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Weight Keyword Jaccard",
+      "type": "number"
+    },
+    "weight_taxonomy_alignment": {
+      "default": 0.35,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Weight Taxonomy Alignment",
+      "type": "number"
+    }
+  },
+  "title": "retrieval_config",
+  "type": "object"
+}

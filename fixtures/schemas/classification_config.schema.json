@@ -1,0 +1,103 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ambiguous_band": {
+      "default": 0.04,
+      "description": "If gap < this, treat as ambiguous (needs_review).",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ambiguous Band",
+      "type": "number"
+    },
+    "exclude_penalty_factor": {
+      "default": 0.15,
+      "description": "Multiply rule score by this factor per distinct exclude term matched (compounding).",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Exclude Penalty Factor",
+      "type": "number"
+    },
+    "exemplar_pattern_weight": {
+      "default": 0.8,
+      "minimum": 0.0,
+      "title": "Exemplar Pattern Weight",
+      "type": "number"
+    },
+    "exemplar_phrase_weight": {
+      "default": 1.2,
+      "minimum": 0.0,
+      "title": "Exemplar Phrase Weight",
+      "type": "number"
+    },
+    "include_hit_weight": {
+      "default": 0.7,
+      "minimum": 0.0,
+      "title": "Include Hit Weight",
+      "type": "number"
+    },
+    "keyword_hit_weight": {
+      "default": 1.0,
+      "minimum": 0.0,
+      "title": "Keyword Hit Weight",
+      "type": "number"
+    },
+    "max_secondary_streams": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Max Secondary Streams",
+      "type": "integer"
+    },
+    "min_confidence_for_primary": {
+      "default": 0.45,
+      "description": "Minimum normalized top score to assign a primary value stream.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Confidence For Primary",
+      "type": "number"
+    },
+    "min_margin_primary_vs_runner_up": {
+      "default": 0.08,
+      "description": "Required gap between #1 and #2 normalized scores.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Margin Primary Vs Runner Up",
+      "type": "number"
+    },
+    "name_description_weight": {
+      "default": 0.35,
+      "minimum": 0.0,
+      "title": "Name Description Weight",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "secondary_min_score_ratio": {
+      "default": 0.82,
+      "description": "Runner-up normalized score must be >= primary * ratio to be listed as secondary.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Secondary Min Score Ratio",
+      "type": "number"
+    },
+    "semantic_weight": {
+      "default": 0.0,
+      "description": "Blend weight for optional semantic similarity; 0 = deterministic rules only.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Semantic Weight",
+      "type": "number"
+    },
+    "synonym_hit_weight": {
+      "default": 0.9,
+      "minimum": 0.0,
+      "title": "Synonym Hit Weight",
+      "type": "number"
+    }
+  },
+  "title": "classification_config",
+  "type": "object"
+}

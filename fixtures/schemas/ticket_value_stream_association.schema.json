@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "AssociationSource": {
+      "description": "How ticket \u2194 value stream primary was chosen.",
+      "enum": [
+        "explicit_only",
+        "inferred_only",
+        "blended",
+        "conflicted",
+        "ambiguous",
+        "none"
+      ],
+      "title": "AssociationSource",
+      "type": "string"
+    },
+    "CandidateValueStreamScore": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rule_score": {
+          "minimum": 0.0,
+          "title": "Rule Score",
+          "type": "number"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "description": "Combined normalized score (0\u20131 scale after batch norm).",
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "semantic_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Score"
+        },
+        "value_stream_id": {
+          "title": "Value Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_stream_id",
+        "score",
+        "rule_score",
+        "rank"
+      ],
+      "title": "CandidateValueStreamScore",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "association_id": {
+      "title": "Association Id",
+      "type": "string"
+    },
+    "association_source": {
+      "$ref": "#/$defs/AssociationSource"
+    },
+    "association_version": {
+      "description": "jira_pipeline.associate.versioning.ASSOCIATION_VERSION",
+      "title": "Association Version",
+      "type": "string"
+    },
+    "candidate_value_streams": {
+      "items": {
+        "$ref": "#/$defs/CandidateValueStreamScore"
+      },
+      "title": "Candidate Value Streams",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "explicit_value_streams": {
+      "description": "From metadata rules or relationship hints.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Explicit Value Streams",
+      "type": "array"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "inferred_matched_features": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "Feature hits for the top inferred profile (when applicable).",
+      "title": "Inferred Matched Features",
+      "type": "object"
+    },
+    "inferred_value_streams": {
+      "description": "Top inferred streams with positive blended score.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Inferred Value Streams",
+      "type": "array"
+    },
+    "matched_explicit": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "Audit trail for explicit rule hits (e.g. label_exact, project).",
+      "title": "Matched Explicit",
+      "type": "object"
+    },
+    "needs_review": {
+      "default": false,
+      "title": "Needs Review",
+      "type": "boolean"
+    },
+    "primary_value_stream": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Primary Value Stream"
+    },
+    "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "ticket_id": {
+      "description": "Jira issue key (same as JiraTicket.ticket_key).",
+      "title": "Ticket Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "association_id",
+    "ticket_id",
+    "confidence",
+    "association_source",
+    "association_version"
+  ],
+  "title": "ticket_value_stream_association",
+  "type": "object"
+}

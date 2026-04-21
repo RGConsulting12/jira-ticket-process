@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "errors": {
+      "default": 0,
+      "title": "Errors",
+      "type": "integer"
+    },
+    "issue_count": {
+      "default": 0,
+      "title": "Issue Count",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "skipped_issues": {
+      "default": 0,
+      "title": "Skipped Issues",
+      "type": "integer"
+    }
+  },
+  "title": "snapshot_manifest_stats",
+  "type": "object"
+}

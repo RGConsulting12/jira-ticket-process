@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "description": "Aggregated ticket state signals referenced by ranked candidates in this packet.",
+  "properties": {
+    "reference_snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ProcessingState.last_successful_snapshot_id when available.",
+      "title": "Reference Snapshot Id"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tickets_absent_state": {
+      "default": 0,
+      "description": "State marked absent_from_export.",
+      "minimum": 0,
+      "title": "Tickets Absent State",
+      "type": "integer"
+    },
+    "tickets_active": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tickets Active",
+      "type": "integer"
+    },
+    "tickets_missing_json": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tickets Missing Json",
+      "type": "integer"
+    },
+    "tickets_stale_snapshot": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tickets Stale Snapshot",
+      "type": "integer"
+    },
+    "tickets_unknown_state": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tickets Unknown State",
+      "type": "integer"
+    }
+  },
+  "title": "evidence_freshness_summary",
+  "type": "object"
+}

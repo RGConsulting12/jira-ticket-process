@@ -1,0 +1,59 @@
+{
+  "issues": [
+    {
+      "id": "10001",
+      "key": "DEMO-101",
+      "fields": {
+        "summary": "Normalize Jira exports to canonical tickets",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [{ "type": "text", "text": "As an analyst, I want consistent JSON." }]
+            }
+          ]
+        },
+        "issuetype": { "name": "Story" },
+        "status": { "name": "In Progress", "statusCategory": { "name": "In Progress" } },
+        "project": { "key": "DEMO", "name": "Demo" },
+        "priority": { "name": "High" },
+        "labels": ["pipeline", "mvp"],
+        "components": [{ "name": "Ingest" }],
+        "fixVersions": [{ "name": "1.0" }],
+        "reporter": { "displayName": "Alice Analyst" },
+        "assignee": { "displayName": "Bob Builder" },
+        "created": "2026-04-01T10:00:00.000+0000",
+        "updated": "2026-04-10T15:30:00.000+0000",
+        "issuelinks": [
+          {
+            "type": { "name": "Epic-Story Link" },
+            "outwardIssue": { "key": "DEMO-50" }
+          }
+        ],
+        "customfield_10042": "extra-business-flag"
+      }
+    },
+    {
+      "id": "10002",
+      "key": "DEMO-102",
+      "fields": {
+        "summary": "Plain string description ticket",
+        "description": "No ADF here — plain text body.",
+        "issuetype": { "name": "Task" },
+        "status": { "name": "To Do", "statusCategory": { "name": "To Do" } },
+        "project": { "key": "DEMO" },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "created": "2026-04-02T09:00:00.000+0000",
+        "updated": "2026-04-02T09:00:00.000+0000",
+        "parent": {
+          "key": "DEMO-101",
+          "fields": { "issuetype": { "name": "Story" } }
+        }
+      }
+    }
+  ]
+}

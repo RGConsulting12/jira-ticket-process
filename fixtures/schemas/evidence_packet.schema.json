@@ -1,0 +1,429 @@
+{
+  "$defs": {
+    "CandidateTicket": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt": {
+          "default": "",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "match_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Match Reasons",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "ticket_key": {
+          "title": "Ticket Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticket_key"
+      ],
+      "title": "CandidateTicket",
+      "type": "object"
+    },
+    "EvidenceFreshness": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "ingest_run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ingest Run Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Snapshot Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at"
+      ],
+      "title": "EvidenceFreshness",
+      "type": "object"
+    },
+    "EvidenceFreshnessSummary": {
+      "additionalProperties": false,
+      "description": "Aggregated ticket state signals referenced by ranked candidates in this packet.",
+      "properties": {
+        "reference_snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ProcessingState.last_successful_snapshot_id when available.",
+          "title": "Reference Snapshot Id"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tickets_absent_state": {
+          "default": 0,
+          "description": "State marked absent_from_export.",
+          "minimum": 0,
+          "title": "Tickets Absent State",
+          "type": "integer"
+        },
+        "tickets_active": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tickets Active",
+          "type": "integer"
+        },
+        "tickets_missing_json": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tickets Missing Json",
+          "type": "integer"
+        },
+        "tickets_stale_snapshot": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tickets Stale Snapshot",
+          "type": "integer"
+        },
+        "tickets_unknown_state": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tickets Unknown State",
+          "type": "integer"
+        }
+      },
+      "title": "EvidenceFreshnessSummary",
+      "type": "object"
+    },
+    "EvidenceLineage": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "e.g. ticket_key -> semantic fingerprint at generation time.",
+          "title": "Content Hashes",
+          "type": "object"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_export_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Export Paths",
+          "type": "array"
+        }
+      },
+      "title": "EvidenceLineage",
+      "type": "object"
+    },
+    "EvidenceRequirementSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text_preview": {
+          "default": "",
+          "description": "Truncated narrative for analyst context.",
+          "title": "Text Preview",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id"
+      ],
+      "title": "EvidenceRequirementSummary",
+      "type": "object"
+    },
+    "RequirementTicketCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "association_strength": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Association Strength",
+          "type": "number"
+        },
+        "base_score": {
+          "default": 0.0,
+          "description": "Score before freshness multipliers (for audit).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Base Score",
+          "type": "number"
+        },
+        "confidence": {
+          "default": 0.0,
+          "description": "Heuristic confidence; mirrors score for ranked retrieval.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "freshness_multiplier": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Freshness Multiplier",
+          "type": "number"
+        },
+        "freshness_status": {
+          "default": "unknown",
+          "description": "active | absent_from_export | unknown (no state) | missing_ticket_json",
+          "title": "Freshness Status",
+          "type": "string"
+        },
+        "keyword_overlap": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Keyword Overlap",
+          "type": "number"
+        },
+        "last_seen_snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Seen Snapshot Id"
+        },
+        "matched_features": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Matched Features",
+          "type": "object"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "description": "Final score after freshness multipliers.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "semantic_similarity": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set when semantic_weight > 0 in RetrievalConfig.",
+          "title": "Semantic Similarity"
+        },
+        "taxonomy_alignment": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Taxonomy Alignment",
+          "type": "number"
+        },
+        "ticket_id": {
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "value_stream_id": {
+          "description": "Value stream used to scope this candidate.",
+          "title": "Value Stream Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "ticket_id",
+        "value_stream_id",
+        "rank",
+        "score"
+      ],
+      "title": "RequirementTicketCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Candidate Count",
+      "type": "integer"
+    },
+    "candidate_tickets": {
+      "description": "Legacy shape; Phase 6 uses ranked_candidates.",
+      "items": {
+        "$ref": "#/$defs/CandidateTicket"
+      },
+      "title": "Candidate Tickets",
+      "type": "array"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "freshness": {
+      "$ref": "#/$defs/EvidenceFreshness"
+    },
+    "freshness_summary": {
+      "$ref": "#/$defs/EvidenceFreshnessSummary"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "lineage": {
+      "$ref": "#/$defs/EvidenceLineage"
+    },
+    "markdown_render_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Markdown Render Path"
+    },
+    "packet_id": {
+      "title": "Packet Id",
+      "type": "string"
+    },
+    "packet_version": {
+      "default": "1",
+      "description": "Logical version of retrieval merge/ranking (retrieve.versioning).",
+      "title": "Packet Version",
+      "type": "string"
+    },
+    "ranked_candidates": {
+      "items": {
+        "$ref": "#/$defs/RequirementTicketCandidate"
+      },
+      "title": "Ranked Candidates",
+      "type": "array"
+    },
+    "requirement_id": {
+      "title": "Requirement Id",
+      "type": "string"
+    },
+    "requirement_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvidenceRequirementSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "value_stream_scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Value Stream Scope",
+      "type": "array"
+    }
+  },
+  "required": [
+    "packet_id",
+    "requirement_id",
+    "freshness",
+    "lineage"
+  ],
+  "title": "evidence_packet",
+  "type": "object"
+}

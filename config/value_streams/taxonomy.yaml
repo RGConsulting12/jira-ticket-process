@@ -1,0 +1,60 @@
+# Example value stream taxonomy (Phase 4). Adjust ids/keywords per organization.
+value_streams:
+  - schema_version: "1.0.0"
+    value_stream_id: vs-platform
+    name: Platform Engineering
+    description: Shared developer platform, CI/CD, and core services.
+    business_goal: Reduce lead time and improve reliability of internal platforms.
+    includes:
+      - continuous integration
+      - deployment pipeline
+    excludes:
+      - marketing campaign
+    keywords:
+      - pipeline
+      - kubernetes
+      - ci/cd
+    synonyms:
+      - build automation
+    exemplar_requirement_phrases:
+      - normalize jira exports into canonical tickets
+    exemplar_ticket_patterns:
+      - "*INGEST*"
+      - PLATFORM-*
+
+  - schema_version: "1.0.0"
+    value_stream_id: vs-data
+    name: Data & Analytics
+    description: Data lakes, warehousing, BI, and ML feature stores.
+    business_goal: Trustworthy data products for decisions.
+    includes:
+      - data lake
+    excludes: []
+    keywords:
+      - snowflake
+      - etl
+      - data lake
+    synonyms:
+      - analytics
+    exemplar_requirement_phrases:
+      - replicate operational data into the lake
+    exemplar_ticket_patterns:
+      - DATA-*
+
+  - schema_version: "1.0.0"
+    value_stream_id: vs-experience
+    name: Customer Experience
+    description: Product UX, front-office journeys, and engagement.
+    business_goal: Improve satisfaction and conversion.
+    includes:
+      - user interface
+    excludes:
+      - kubernetes
+    keywords:
+      - checkout
+      - personalization
+    synonyms:
+      - ux
+    exemplar_requirement_phrases: []
+    exemplar_ticket_patterns:
+      - CX-*

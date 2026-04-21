@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "direction": {
+      "description": "outward | inward as reported by Jira",
+      "title": "Direction",
+      "type": "string"
+    },
+    "link_type": {
+      "title": "Link Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_key": {
+      "title": "Target Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "link_type",
+    "direction",
+    "target_key"
+  ],
+  "title": "issue_link_ref",
+  "type": "object"
+}

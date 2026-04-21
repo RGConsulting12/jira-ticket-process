@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "ProvenanceActor": {
+      "enum": [
+        "system",
+        "analyst",
+        "import"
+      ],
+      "title": "ProvenanceActor",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "$ref": "#/$defs/ProvenanceActor"
+    },
+    "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+    },
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detail"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "step": {
+      "title": "Step",
+      "type": "string"
+    }
+  },
+  "required": [
+    "actor",
+    "step"
+  ],
+  "title": "provenance_entry",
+  "type": "object"
+}

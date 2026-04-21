@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "description": "Snapshot of what the pipeline last processed for one ticket.",
+  "properties": {
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "freshness_status": {
+      "default": "active",
+      "description": "active | absent_from_export",
+      "title": "Freshness Status",
+      "type": "string"
+    },
+    "jira_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jira Id"
+    },
+    "last_ingest_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Ingest Run Id"
+    },
+    "last_processed_at": {
+      "format": "date-time",
+      "title": "Last Processed At",
+      "type": "string"
+    },
+    "last_seen_snapshot_id": {
+      "title": "Last Seen Snapshot Id",
+      "type": "string"
+    },
+    "metadata_hash": {
+      "title": "Metadata Hash",
+      "type": "string"
+    },
+    "normalization_version": {
+      "description": "Must match jira_pipeline.versioning.NORMALIZATION_VERSION used when hashes were produced.",
+      "title": "Normalization Version",
+      "type": "string"
+    },
+    "relationship_hash": {
+      "title": "Relationship Hash",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_hash": {
+      "title": "Semantic Hash",
+      "type": "string"
+    },
+    "ticket_key": {
+      "description": "Jira issue key (stable id for this record).",
+      "title": "Ticket Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_key",
+    "last_seen_snapshot_id",
+    "semantic_hash",
+    "metadata_hash",
+    "relationship_hash",
+    "normalization_version"
+  ],
+  "title": "ticket_processing_state",
+  "type": "object"
+}

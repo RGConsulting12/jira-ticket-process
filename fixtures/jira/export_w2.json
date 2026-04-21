@@ -1,0 +1,56 @@
+{
+  "issues": [
+    {
+      "id": "1",
+      "key": "CHG-1",
+      "fields": {
+        "summary": "Alpha summary CHANGED",
+        "description": "Desc A",
+        "issuetype": { "name": "Story" },
+        "status": { "name": "Open", "statusCategory": { "name": "To Do" } },
+        "project": { "key": "CHG" },
+        "labels": ["a"],
+        "components": [],
+        "fixVersions": [],
+        "created": "2026-04-01T10:00:00.000+0000",
+        "updated": "2026-04-02T10:00:00.000+0000"
+      }
+    },
+    {
+      "id": "2",
+      "key": "CHG-2",
+      "fields": {
+        "summary": "Beta",
+        "description": "",
+        "issuetype": { "name": "Task" },
+        "status": { "name": "In Progress", "statusCategory": { "name": "In Progress" } },
+        "project": { "key": "CHG" },
+        "labels": [],
+        "components": [{ "name": "C1" }],
+        "fixVersions": [],
+        "created": "2026-04-01T10:00:00.000+0000",
+        "updated": "2026-04-02T10:00:00.000+0000"
+      }
+    },
+    {
+      "id": "3",
+      "key": "CHG-3",
+      "fields": {
+        "summary": "Gamma new",
+        "description": "",
+        "issuetype": { "name": "Task" },
+        "status": { "name": "Open", "statusCategory": { "name": "To Do" } },
+        "project": { "key": "CHG" },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "created": "2026-04-02T10:00:00.000+0000",
+        "updated": "2026-04-02T10:00:00.000+0000",
+        "parent": {
+          "key": "CHG-1",
+          "fields": { "issuetype": { "name": "Story" } }
+        }
+      }
+    }
+  ]
+}
